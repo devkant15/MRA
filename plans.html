@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Plans | MRA Laxmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+body{background:#f7f9fc;overflow-x:hidden}
+
+nav{
+position:fixed;top:0;left:0;width:100%;padding:15px 8%;
+display:flex;justify-content:space-between;align-items:center;
+background:rgba(255,255,255,.95);backdrop-filter:blur(15px);
+box-shadow:0 4px 20px rgba(0,0,0,.08);z-index:1000
+}
+
+.logo-container{display:flex;align-items:center;gap:12px}
+.logo-img{
+width:60px;height:60px;border-radius:50%;object-fit:cover;
+background:#fff;padding:4px;box-shadow:0 5px 15px rgba(0,0,0,.15)
+}
+.logo-text h2{color:#d71920;font-size:24px;font-weight:800;line-height:1}
+.logo-text span{font-size:12px;color:#666;font-weight:600}
+
+.nav-links{display:flex;list-style:none;gap:30px}
+.nav-links a{text-decoration:none;color:#111;font-weight:600}
+.nav-links a:hover{color:#d71920}
+
+.menu-btn{display:none;font-size:30px;cursor:pointer;color:#d71920}
+
+.hero{
+height:70vh;margin-top:90px;
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1554224155-6726b3ff858f');
+background-size:cover;background-position:center;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:white;padding:20px
+}
+
+.hero h1{font-size:4rem;margin-bottom:20px}
+.hero p{max-width:850px;line-height:1.8;font-size:1.15rem}
+
+section{padding:90px 8%}
+.section-title{text-align:center;font-size:3rem;font-weight:800;margin-bottom:60px}
+
+.plan-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px
+}
+
+.plan-card{
+background:white;padding:35px;border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+position:relative;transition:.4s
+}
+
+.plan-card:hover{transform:translateY(-12px)}
+
+.plan-card::before{
+content:'';position:absolute;top:0;left:0;width:100%;height:6px;
+background:linear-gradient(90deg,#d71920,#ff9800)
+}
+
+.plan-icon{font-size:60px;margin-bottom:20px}
+.plan-card h3{color:#d71920;margin-bottom:15px}
+.plan-card ul{padding-left:20px;line-height:2;color:#555}
+
+.featured{
+background:linear-gradient(135deg,#d71920,#ff9800);
+color:white;transform:scale(1.03)
+}
+.featured h3,.featured ul{color:white}
+
+.badge{
+position:absolute;top:15px;right:15px;
+background:white;color:#d71920;
+padding:8px 15px;border-radius:30px;
+font-size:12px;font-weight:700
+}
+
+.table-container{overflow:auto}
+table{
+width:100%;border-collapse:collapse;background:white;
+box-shadow:0 10px 30px rgba(0,0,0,.08)
+}
+th{background:#d71920;color:white;padding:18px}
+td{padding:16px;text-align:center;border-bottom:1px solid #ddd}
+
+.cta{
+background:linear-gradient(135deg,#d71920,#ff9800);
+text-align:center;color:white
+}
+.cta h2{font-size:3rem;margin-bottom:20px}
+.cta p{max-width:800px;margin:auto;line-height:1.8;margin-bottom:30px}
+.btn{
+display:inline-block;padding:15px 40px;
+background:white;color:#d71920;text-decoration:none;
+font-weight:700;border-radius:50px
+}
+
+footer{
+background:#0f172a;color:white;text-align:center;padding:30px
+}
+
+@media(max-width:768px){
+.hero h1{font-size:2.5rem}
+.menu-btn{display:block}
+.nav-links{
+position:absolute;top:90px;left:-100%;
+width:100%;background:white;flex-direction:column;
+padding:30px;transition:.4s
+}
+.nav-links.active{left:0}
+.logo-img{width:50px;height:50px}
+.logo-text h2{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo-container">
+<img src="F:\MRA-Laxmi-Website\logo\logo.png" alt="Logo" class="logo-img">
+<div class="logo-text">
+<h2>MRA Laxmi</h2>
+<span>Most Respected Advisor</span>
+</div>
+</div>
+
+<ul class="nav-links" id="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="benefits.html">Benefits</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="gallary.html">Gallery</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Insurance Plans</h1>
+<p>Choose the perfect insurance solution designed for family protection, wealth creation, retirement planning, child education, and financial security.</p>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Popular Insurance Plans</h2>
+
+<div class="plan-grid">
+
+<div class="plan-card">
+<div class="plan-icon">🛡️</div>
+<h3>Term Insurance</h3>
+<ul>
+<li>High Life Cover</li>
+<li>Affordable Premium</li>
+<li>Family Protection</li>
+<li>Tax Benefits</li>
+<li>Flexible Coverage</li>
+</ul>
+</div>
+
+<div class="plan-card featured">
+<div class="badge">MOST POPULAR</div>
+<div class="plan-icon">📈</div>
+<h3>ULIP Plan</h3>
+<ul>
+<li>Investment + Insurance</li>
+<li>Long-Term Wealth Growth</li>
+<li>Market Linked Returns</li>
+<li>Goal Based Planning</li>
+<li>Tax Benefits</li>
+</ul>
+</div>
+
+<div class="plan-card">
+<div class="plan-icon">🎓</div>
+<h3>Child Future Plan</h3>
+<ul>
+<li>Education Planning</li>
+<li>Future Protection</li>
+<li>Guaranteed Benefits</li>
+<li>Goal Security</li>
+<li>Flexible Payouts</li>
+</ul>
+</div>
+
+<div class="plan-card">
+<div class="plan-icon">👴</div>
+<h3>Retirement Plan</h3>
+<ul>
+<li>Regular Pension Income</li>
+<li>Retirement Corpus</li>
+<li>Financial Freedom</li>
+<li>Life Coverage</li>
+<li>Secure Future</li>
+</ul>
+</div>
+
+<div class="plan-card">
+<div class="plan-icon">💰</div>
+<h3>Savings Plan</h3>
+<ul>
+<li>Guaranteed Returns</li>
+<li>Life Protection</li>
+<li>Low Risk</li>
+<li>Goal Planning</li>
+<li>Wealth Preservation</li>
+</ul>
+</div>
+
+<div class="plan-card">
+<div class="plan-icon">❤️</div>
+<h3>Health Protection Plan</h3>
+<ul>
+<li>Medical Coverage</li>
+<li>Critical Illness Benefits</li>
+<li>Financial Security</li>
+<li>Family Protection</li>
+<li>Peace of Mind</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Plan Comparison</h2>
+<div class="table-container">
+<table>
+<tr><th>Feature</th><th>Term</th><th>ULIP</th><th>Child</th><th>Retirement</th></tr>
+<tr><td>Life Cover</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Investment</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Child Goals</td><td>✖</td><td>✖</td><td>✔</td><td>✖</td></tr>
+<tr><td>Retirement Income</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td></tr>
+<tr><td>Tax Benefits</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+</table>
+</div>
+</section>
+
+<section class="cta">
+<h2>Need Help Choosing the Right Plan?</h2>
+<p>Get personalized guidance from MRA Laxmi and choose the insurance plan that best fits your future goals.</p>
+<a href="contact.html" class="btn">Book Free Consultation</a>
+</section>
+
+<footer>
+<h3>MRA Laxmi | Aditya Birla Sun Life Insurance</h3>
+<p>Protecting Families • Building Futures • Creating Wealth</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById('menu').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

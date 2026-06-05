@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact MRA Laxmi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f7f9fc;
+overflow-x:hidden;
+}
+
+/* NAVBAR */ 
+nav{ position:fixed; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    padding:18px 8%; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    background:rgba(255,255,255,.95); 
+    backdrop-filter:blur(12px); 
+    box-shadow:0 4px 20px rgba(0,0,0,.08); 
+    z-index:1000; 
+} 
+    
+    .logo-container{ 
+        display:flex; 
+        align-items:center; 
+        gap:12px; 
+    } 
+        
+    .logo-img{ 
+        width:60px; 
+        height:60px; 
+        border-radius:50%; 
+        object-fit:cover; 
+        background:#fff; 
+        padding:4px; 
+        box-shadow:0 5px 15px rgba(0,0,0,.15); 
+    } 
+    
+    .logo-text h2{ 
+        font-size:24px; 
+        font-weight:800; 
+        color:#d71920; 
+        margin:0; 
+        line-height:1; 
+    } 
+    
+    .logo-text span{ 
+        font-size:12px; 
+        color:#666; 
+        font-weight:600; 
+    }
+    
+    .nav-links{ 
+        display:flex; 
+        gap:30px; 
+        list-style:none; 
+    }
+    
+    .nav-links a{ 
+        text-decoration:none; 
+        color:#111; 
+        font-weight:600; 
+        transition:.3s; 
+    } 
+    
+    .nav-links a:hover{ 
+        color:#d71920; 
+    }
+    
+    @media(max-width:768px){ 
+        nav{ padding:15px 5%; 
+        }
+         
+    .logo-img{ 
+        width:50px; 
+        height:50px; 
+    } 
+    
+    .logo-text h2{ 
+        font-size:18px; 
+    }
+    
+    .logo-text span{ 
+        font-size:10px; 
+    } 
+    
+    .nav-links{ display:none; } 
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:20px;
+margin-top:80px;
+
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1556740749-887f6717d7e4');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:800px;
+font-size:1.2rem;
+line-height:1.8;
+}
+
+/* SECTION */
+
+section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:3rem;
+font-weight:800;
+margin-bottom:60px;
+color:#111827;
+}
+
+/* CONTACT CARDS */
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.contact-card{
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.contact-card:hover{
+transform:translateY(-10px);
+}
+
+.icon{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.contact-card h3{
+color:#d71920;
+margin-bottom:10px;
+}
+
+.contact-card a{
+color:#111;
+text-decoration:none;
+font-weight:600;
+}
+
+/* FORM */
+
+.form-section{
+background:white;
+border-radius:25px;
+padding:50px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+border:1px solid #ddd;
+border-radius:12px;
+outline:none;
+}
+
+textarea{
+height:140px;
+resize:none;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#d71920;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* OFFICE HOURS */
+
+.hours{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.hour-card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* FAQ */
+
+.faq{
+max-width:900px;
+margin:auto;
+}
+
+.faq-item{
+background:white;
+margin-bottom:20px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.faq-item h3{
+color:#d71920;
+margin-bottom:10px;
+}
+
+/* MAP */
+
+.map{
+height:450px;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* FLOATING BUTTONS */
+
+.float{
+position:fixed;
+right:20px;
+bottom:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+z-index:999;
+}
+
+.float a{
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+font-size:28px;
+color:white;
+box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+.call{
+background:#2196f3;
+}
+
+.whatsapp{
+background:#25D366;
+}
+
+.sms{
+background:#ff9800;
+}
+
+/* CTA */
+
+.cta{
+background:linear-gradient(135deg,#d71920,#ff9800);
+color:white;
+text-align:center;
+}
+
+.cta h2{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.cta p{
+max-width:800px;
+margin:auto;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.cta-btn{
+display:inline-block;
+padding:15px 40px;
+background:white;
+color:#d71920;
+font-weight:700;
+border-radius:50px;
+text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.6rem;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR --> 
+ <nav> <div class="logo-container"> 
+    <img src="F:\MRA-Laxmi-Website\logo\logo.png" alt="MRA Laxmi Logo" class="logo-img"> 
+    <div class="logo-text"> 
+        <h2>MRA Advisor</h2> 
+        <span>Laxmi Chandra</span> 
+    </div> </div> 
+    <ul class="nav-links"> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="benefits.html">Benefits</a></li> 
+        <li><a href="plans.html">Plans</a></li> 
+        <li><a href="contact.html">Contact</a></li> 
+        <li><a href="gallary.html">Gallery</a></li>
+     </ul> 
+    </nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Contact MRA Laxmi</h1>
+
+<p>
+Get expert guidance for life insurance, retirement planning, wealth creation, child education planning, and family financial protection.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Connect With Us</h2>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+<div class="icon">📞</div>
+<h3>Call Now</h3>
+<a href="tel:+917830403658">+91 7830403658</a>
+</div>
+
+<div class="contact-card">
+<div class="icon">💬</div>
+<h3>WhatsApp</h3>
+<a href="https://wa.me/917830403658">Chat on WhatsApp <br> +91 7830403658 </a>
+</div>
+
+<div class="contact-card">
+<div class="icon">📨</div>
+<h3>SMS</h3>
+<a href="sms:+917830403658">Send Message <br> +91 7830403658 </a>
+</div>
+
+<div class="contact-card">
+<div class="icon">✉️</div>
+<h3>Email</h3>
+<a href="laxmichandr123@gmail.com">laxmichandr123@gmail.com</a>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Book Free Consultation</h2>
+
+<div class="form-section">
+
+<form>
+
+<div class="form-grid">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="tel" placeholder="Mobile Number" required>
+
+<input type="email" placeholder="Email Address">
+
+<input type="text" placeholder="City">
+
+</div>
+
+<textarea placeholder="Tell us about your insurance needs"></textarea>
+
+<button class="btn">Submit Enquiry</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Office Hours</h2>
+
+<div class="hours">
+
+<div class="hour-card">
+<h3>Monday - Friday</h3>
+<p>09:00 AM - 07:00 PM</p>
+</div>
+
+<div class="hour-card">
+<h3>Saturday</h3>
+<p>09:00 AM - 05:00 PM</p>
+</div>
+
+<div class="hour-card">
+<h3>Sunday</h3>
+<p>Available on Appointment</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Our Location</h2>
+
+<div class="map">
+
+<iframe
+src="https://maps.google.com/maps?q=Sadar%20Bazar%20Road%20Firozabad%20283203&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="450"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Frequently Asked Questions</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+<h3>Which insurance plan is best for me?</h3>
+<p>It depends on your age, income, financial goals, and family responsibilities.</p>
+</div>
+
+<div class="faq-item">
+<h3>Can I get tax benefits?</h3>
+<p>Many life insurance plans offer tax benefits as per applicable laws.</p>
+</div>
+
+<div class="faq-item">
+<h3>Do you provide personalized consultation?</h3>
+<p>Yes. MRA Laxmi provides personalized insurance guidance.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<h2>Secure Your Family's Future Today</h2>
+
+<p>
+Book a free consultation and discover the right insurance solution for your financial goals.
+</p>
+
+<a href="https://wa.me/91XXXXXXXXXX" class="cta-btn">
+Talk on WhatsApp
+</a>
+
+</section>
+
+<footer>
+
+<h3>MRA Laxmi | Aditya Birla Sun Life Insurance</h3>
+
+<p>
+Helping Families Build Wealth, Protection & Financial Security.
+</p>
+
+</footer>
+
+<div class="float">
+
+<a href="tel:+91XXXXXXXXXX" class="call">📞</a>
+
+<a href="https://wa.me/91XXXXXXXXXX" class="whatsapp">💬</a>
+
+<a href="sms:+91XXXXXXXXXX" class="sms">📨</a>
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | MRA Laxmi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f8ff;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+z-index:1000;
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-img{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.logo-text h2{
+color:#d71920;
+font-size:24px;
+font-weight:800;
+}
+
+.logo-text span{
+font-size:12px;
+font-weight:600;
+color:#666;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#111;
+font-weight:600;
+}
+
+.nav-links a:hover{
+color:#d71920;
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+margin-top:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a');
+
+background-size:cover;
+background-position:center;
+
+color:white;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+}
+
+.hero p{
+margin-top:15px;
+font-size:1.2rem;
+}
+
+/* SECTION */
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+font-weight:800;
+margin-bottom:40px;
+}
+
+/* FILTER */
+
+.filter-buttons{
+text-align:center;
+margin-bottom:40px;
+}
+
+.filter-btn{
+padding:12px 25px;
+margin:8px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:600;
+background:#eee;
+transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+background:#d71920;
+color:white;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.gallery-item img{
+width:100%;
+height:280px;
+object-fit:cover;
+transition:.5s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.1);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:20px;
+background:linear-gradient(transparent,rgba(0,0,0,.8));
+color:white;
+}
+
+.overlay h3{
+margin-bottom:5px;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:80%;
+border-radius:15px;
+}
+
+.close{
+position:absolute;
+top:30px;
+right:40px;
+font-size:40px;
+color:white;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#101828;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo-container">
+
+<img src="F:\MRA-Laxmi-Website\logo\logo.png" class="logo-img">
+
+<div class="logo-text">
+<h2>MRA Laxmi</h2>
+<span>Most Respected Advisor</span>
+</div>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="benefits.html">Benefits</a></li>
+<li><a href="plans.html">Plans</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="gallary.html">Gallery</a></li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>Event Gallery</h1>
+
+<p>
+Moments of Success, Client Trust & Financial Protection
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Our Events & Achievements</h2>
+
+<div class="filter-buttons">
+
+<button class="filter-btn active" onclick="filterGallery('all')">All</button>
+
+<button class="filter-btn" onclick="filterGallery('award')">Awards</button>
+
+<button class="filter-btn" onclick="filterGallery('event')">Event</button>
+
+<button class="filter-btn" onclick="filterGallery('seminar')">Seminars</button>
+
+<button class="filter-btn" onclick="filterGallery('client')">Clients</button>
+
+<button class="filter-btn" onclick="filterGallery('team')">Team</button>
+
+</div>
+
+<div class="gallery">
+
+<div class="gallery-item award">
+<img src="F:\MRA-Laxmi-Website\images\award ceremeny .jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Award Ceremony</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item award">
+<img src="F:\MRA-Laxmi-Website\images\Achivement award.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Award</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item award">
+<img src="F:\MRA-Laxmi-Website\images\Award 2.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Award</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 1.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 2.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 3.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 4.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 5.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\team 6.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 7.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 8.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 9.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 10.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 11.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 12.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 13.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 14.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 15.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+<div class="gallery-item event">
+<img src="F:\MRA-Laxmi-Website\images\event 16.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Event</h3>
+<p>MRA Recognition Event</p>
+</div>
+</div>
+
+
+
+
+<div class="gallery-item seminar">
+<img src="F:\MRA-Laxmi-Website\images\Financial seminar.jpeg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Financial Seminar</h3>
+<p>Insurance Awareness Program</p>
+</div>
+</div>
+
+<div class="gallery-item client">
+<img src="F:\MRA-Laxmi-Website\images\Client susscess meet.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Client Success Meet</h3>
+<p>Family Protection Planning</p>
+</div>
+</div>
+
+
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team event.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 1.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 2.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 3.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 4.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 6.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+<div class="gallery-item team">
+<img src="F:\MRA-Laxmi-Website\images\team 7.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Team Event</h3>
+<p>Aditya Birla Team Gathering</p>
+</div>
+</div>
+
+
+
+<div class="gallery-item award">
+<img src="F:\MRA-Laxmi-Website\images\Achivement award.jpg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Achievement Award</h3>
+<p>Top Advisor Recognition</p>
+</div>
+</div>
+
+<div class="gallery-item seminar">
+<img src="F:\MRA-Laxmi-Website\images\Investment Workshop 2.jpeg" onclick="openLightbox(this.src)">
+<div class="overlay">
+<h3>Investment Workshop</h3>
+<p>Future Wealth Planning</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+
+<span class="close" onclick="closeLightbox()">×</span>
+
+<img id="lightbox-img">
+
+</div>
+
+<footer>
+
+<h3>MRA Laxmi | Aditya Birla Sun Life Insurance</h3>
+
+<p>
+Building Trust • Protecting Families • Securing Futures
+</p>
+
+</footer>
+
+<script>
+
+function openLightbox(src){
+document.getElementById('lightbox').style.display='flex';
+document.getElementById('lightbox-img').src=src;
+}
+
+function closeLightbox(){
+document.getElementById('lightbox').style.display='none';
+}
+
+function filterGallery(category){
+
+const items=document.querySelectorAll('.gallery-item');
+
+items.forEach(item=>{
+
+if(category==='all'){
+item.style.display='block';
+}
+else{
+item.style.display=
+item.classList.contains(category)
+? 'block'
+: 'none';
+}
+
+});
+
+document.querySelectorAll('.filter-btn')
+.forEach(btn=>btn.classList.remove('active'));
+
+event.target.classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
